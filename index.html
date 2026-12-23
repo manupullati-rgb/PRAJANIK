@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b5d"><title>Prajanik — Offline Public Services</title>
+  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brandmark">P</span><div><b>Prajanik</b><small>Offline Public Services</small></div></div>
+  <div class="top-actions"><span id="network" class="pill">Checking connection…</span><span id="roleBadge" class="role-badge hidden"></span><button id="logoutBtn" class="logout hidden" type="button">Log out</button><select id="language" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
+</header>
+<section id="welcomeScreen" class="welcome-wrap">
+  <div class="welcome-hero"><div><p class="eyebrow">PRAJANIK • DIGITAL PUBLIC SERVICES</p><h1>Public services that keep moving, even offline.</h1><p>Prepare welfare and certificate applications at home or at a CSC centre. Save your work securely and continue when connectivity returns.</p><button id="getStartedBtn" class="primary get-started">Get started <span aria-hidden="true">→</span></button></div><div class="welcome-symbol">▤</div></div>
+  <div class="welcome-content"><h2>How to get started</h2><div class="steps"><article><b>01 · Choose your role</b><p>Sign in as a Citizen or an authorised CSC Worker.</p></article><article><b>02 · Enter your details</b><p>Complete your profile and prepare the required public-service form.</p></article><article><b>03 · Save securely</b><p>Your draft is encrypted and saved on this device, even without internet.</p></article><article><b>04 · Track your application</b><p>Check its local status and use Sync when a connection is available.</p></article></div>
+  <div class="welcome-credentials"><b>Login requirement</b><span>Enter your 10-digit mobile number.</span><span>Verify using the one-time password (OTP).</span><small>Demo mode generates an OTP on this screen. Real SMS delivery requires a secure OTP service.</small></div></div>
+</section>
+<section id="loginScreen" class="login-wrap hidden">
+  <div class="login-card">
+    <p class="eyebrow">PHONE NUMBER VERIFICATION</p><h1>Login with OTP</h1>
+    <p class="login-sub">Enter your mobile number to receive a one-time password.</p>
+    <form id="loginForm">
+      <label>Mobile number<input id="loginPhone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="Enter 10-digit mobile number"></label>
+      <button class="primary login-submit" id="sendOtpBtn" type="button">Generate OTP</button>
+      <div id="otpDemo" class="otp-demo hidden" role="status"></div>
+      <label id="otpLabel" class="hidden">One-time password (OTP)<input id="loginOtp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" placeholder="Enter 6-digit OTP"></label>
+      <button class="primary login-submit hidden" id="verifyOtpBtn" type="submit">Verify OTP &amp; login</button>
+      <p id="loginError" class="login-error" role="alert"></p>
+    </form>
+    <div class="demo-credentials"><b>How login works</b><small>1. Enter your mobile number. 2. Generate the demo OTP. 3. Enter the displayed six-digit code and verify. This offline prototype does not send SMS messages.</small></div>
+  </div>
+</section>
+<main id="appShell" class="hidden">
+  <section class="hero"><div><p class="eyebrow">PUBLIC SERVICE • WORKS OFFLINE</p><h1 id="heroTitle">Your service, even without a signal.</h1><p id="heroSub">Prepare applications securely. Your work stays on this device until a connection is available.</p></div><div class="hero-icon">▤</div></section>
+  <section class="summary-grid">
+    <article class="metric"><span>Saved on this device</span><strong id="savedCount">0</strong><small>Encrypted drafts</small></article>
+    <article class="metric"><span>Waiting to sync</span><strong id="queueCount">0</strong><small>Queued applications</small></article>
+    <article class="metric"><span>Connection</span><strong id="connectionText">—</strong><small id="connectionHint">Network status</small></article>
+  </section>
+  <nav class="tabs"><button class="tab active" data-tab="new">New application</button><button class="tab" data-tab="records">My applications</button><button class="tab" data-tab="profile">User details</button><button class="tab" data-tab="help">Help & access</button></nav>
+  <section id="profile" class="panel hidden"><p class="eyebrow">USER PROFILE</p><h2>Your user details</h2><p class="note">Add or update your contact details. These details are saved in this browser and can be copied into new application forms.</p><form id="profileForm"><div class="form-grid"><label>Full name<input name="fullName" maxlength="100" required placeholder="Enter your full name"></label><label>Mobile number<input name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="10-digit mobile number"></label><label>Email address (optional)<input name="email" type="email" maxlength="120" placeholder="name@example.com"></label><label>Village / town<input name="village" maxlength="120" placeholder="Enter village or town"></label><label>CSC centre ID (CSC workers)<input name="cscCenterId" maxlength="40" placeholder="Optional CSC centre ID"></label><label>Role<input id="profileRole" readonly></label><label>Login ID<input id="profileLoginId" readonly></label></div><div class="form-footer"><p id="profileMessage" role="status">Profile details are stored locally in this browser.</p><button class="primary" type="submit">Save user details</button></div></form></section>
+  <section id="new" class="panel">
+    <div class="section-heading"><div><p class="eyebrow">APPLICATION FORM</p><h2 id="formHeading">Prepare a public-service application</h2></div><span class="status-chip">Offline ready</span></div>
+    <form id="applicationForm">
+      <div class="form-grid">
+        <label>Applicant full name<input name="name" required maxlength="100" autocomplete="name" placeholder="Enter full name"></label>
+        <label>Mobile number<input name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"></label>
+        <label>Service type<select name="service" required><option value="">Select a service</option><option>Pension assistance</option><option>Ration card service</option><option>Income certificate</option><option>Residence certificate</option><option>Other public service</option></select></label>
+        <label>CSC / village (optional)<input name="location" maxlength="120" placeholder="Village or CSC name"></label>
+        <label class="wide">Application details<textarea name="details" rows="3" required maxlength="1500" placeholder="Describe the service you need…"></textarea></label>
+        <label class="wide">Supporting document (optional)<input type="file" name="document" id="document" accept="image/*,.pdf"><small>Stored locally in this demo. Avoid uploading highly sensitive documents to a shared device.</small></label>
+      </div>
+      <div class="form-footer"><p id="validation" role="status">Your draft is encrypted before it is saved on this device.</p><button class="primary" type="submit">Save securely offline</button></div>
+    </form>
+  </section>
+  <section id="records" class="panel hidden"><div class="section-heading"><div><p class="eyebrow">LOCAL RECORDS</p><h2>Application status</h2></div><button id="syncBtn" class="secondary">Sync when online</button></div><div id="recordsList" class="records-list"></div><p class="note">This prototype stores records on this browser only. “Synced” is a demonstration state; connect a verified government backend before real submissions.</p></section>
+  <section id="help" class="panel hidden"><p class="eyebrow">ACCESSIBILITY</p><h2>Help in your language</h2><p>Choose a language from the top menu. Use the read-aloud control for step-by-step guidance.</p><div class="help-actions"><button class="secondary" id="speakBtn">▶ Read instructions aloud</button><button class="secondary" id="stopBtn">■ Stop voice</button></div><div class="security-box"><b>Security reminder</b><p>Use a private device where possible. Lock the device, sign out after helping a citizen, and do not share application details or PINs. This demo uses browser-based encryption and is not a certified government system.</p></div></section>
+  <footer>Prajanik prototype · Offline-first citizen services · <span id="storageState">Checking local storage…</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
